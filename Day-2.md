@@ -184,28 +184,7 @@ This will be used later for profiling, so keep it simple.
 
 ---
 
-# **4. Project File Changes**
-
-### New files:
-
-```
-src/particle.cpp (optional but preferred)
-src/particle_system.cpp (expand)
-tests/test_particle_update.cpp
-examples/basic_update.cpp
-```
-
-### Modified:
-
-```
-include/particlesim/particle.hpp
-include/particlesim/particle_system.hpp
-CMakeLists.txt (add example target)
-```
-
----
-
-# **5. Stretch Goals (optional 1 hour)**
+# **4. Stretch Goals (optional 1 hour)**
 
 * Add `reserve()` to ParticleSystem constructor as a parameter
 * Validate no reallocation using debug asserts
