@@ -1,5 +1,3 @@
-# **DAY 1 - Technical Task**
-
 ## **Goal:**
 
 Set up the project foundation, development environment, build system, and initial scaffolding for a high-performance C++ particle simulation library.
