@@ -1,7 +1,5 @@
 # High Performance 2D Particle Simulation Engine
 
-**Technical Specification**
-
 ## 1. Project Summary
 
 Build a modular C++ engine capable of simulating tens of thousands to millions of particles in 2D with high performance. The engine must support different physical behaviors, spatial partitioning, parallel updates, profiling instrumentation, and configurable build-time optimizations.
