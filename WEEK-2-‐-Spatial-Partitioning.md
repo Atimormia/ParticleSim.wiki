@@ -1,6 +1,3 @@
-# **WEEK 2 - Spatial Partitioning + First Architecture Expansion**
-
-
 # **WEEK 2 GOAL RESULT**
 
 * Fully functional Uniform Grid spatial partitioning.
