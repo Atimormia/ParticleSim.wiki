@@ -16,6 +16,23 @@
 * **Day 6:** Built first benchmark suite using Google Benchmark. Ran update benchmarks for 10k and 50k particles, recording time per update and comparing AoS vs hybrid. Output prepared in JSON/CSV for visualization.
 * **Day 7:** Refactored containers for clarity, stabilized tests, resolved compiler warnings, and prepared simple CLI demo. Demonstrated spawning particles and stepping simulation for 200 frames.
 
+**Banchmarks*
+----------------------------------------------------------------
+Benchmark                      Time             CPU   Iterations
+----------------------------------------------------------------
+BM_Update_AoS/1000           457 ns          460 ns      1493333
+BM_Update_AoS/10000          479 ns          458 ns      1433600
+BM_Update_AoS/50000          597 ns          599 ns       990717
+BM_Update_AoS/100000         880 ns          880 ns       692539
+BM_Update_AoS/500000     4796166 ns      4667208 ns          154
+BM_Update_AoS/1000000    9721137 ns      9791667 ns           75
+BM_Update_SoA/1000          83.6 ns         83.7 ns      7466667
+BM_Update_SoA/10000         87.6 ns         87.9 ns      6400000
+BM_Update_SoA/50000          110 ns          108 ns      5932406
+BM_Update_SoA/100000         165 ns          161 ns      3399616
+BM_Update_SoA/500000     3637222 ns      3592914 ns          187 - L2 exceed
+BM_Update_SoA/1000000    7228000 ns      7118056 ns           90
+
 **Challenges Faced and Resolutions:**
 
 1. **SoA implementation performance:** Initially observed unexpected slowdowns at larger particle counts (~50k+). Identified causes: iterator debugging and suboptimal memory access. Optimized update loop by accessing SoA storage directly and avoiding unnecessary intermediate copies. Result: 10–20× speedup for small-to-medium particle counts while remaining memory-bandwidth bound at 500k+.
