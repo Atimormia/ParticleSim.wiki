@@ -115,17 +115,15 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 * Stress test: spawn 1M particles, run 300 frames.
 * Verify correct position updates after 100 frames (unit tests).
 
----
-
 ## 5.2. Spatial Partitioning
 
 **Requirements:**
 
 * Uniform grid implementation (fixed cell size, array of buckets).
 * Algo Track:
-** Quadtree implementation (dynamic tree, depth limit).
-** Query function returns nearby particle indices efficiently.
-** Must reduce neighbor query time at least **2x** at 100k+ particles.
+   * Quadtree implementation (dynamic tree, depth limit).
+   * Query function returns nearby particle indices efficiently.
+   * Must reduce neighbor query time at least **2x** at 100k+ particles.
 
 **Definition of Done:**
 
@@ -137,24 +135,22 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 * For known particle positions, neighbor queries return correct results.
 * Benchmark shows measurable improvement vs no partitioning.
 
-## 5.3 Visualization + Strategic Instrumentation (Strat Track)
+## 5.3. Visualization + Strategic Instrumentation (Strat Track)
 
 * Integrate SDL2 / SFML / ImGui for lightweight rendering.
 * Add overlays for:
-** Grid partitions
-** Thread pool usage
-** Allocator stats
-** Frame times and FPS
+   * Grid partitions
+   * Thread pool usage
+   * Allocator stats
+   * Frame times and FPS
 * Add toggleable modes to show different metrics.
-** Benchmark + capture visual differences:
-** Allocator impact
-** Partitioning impact
-** Layout (AoS vs SoA) impact
+   * Benchmark + capture visual differences:
+   * Allocator impact
+   * Partitioning impact
+   * Layout (AoS vs SoA) impact
 * Document observations in README for interview storytelling.
 
----
-
-## 5.3. Custom Allocators
+## 5.4. Custom Allocators
 
 **Requirements:**
 
@@ -176,9 +172,7 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 * Massive spawn/despawn loop of 100k particles shows <20 percent allocation overhead compared to std.
 * Unit test verifying allocator reuses blocks instead of hitting system malloc.
 
----
-
-## 5.4. Parallel Update Loops
+## 5.5. Parallel Update Loops
 
 **Requirements:**
 
@@ -196,9 +190,7 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 * TSAN clean.
 * Benchmark: 200k particles update at least 1.5x faster on four threads.
 
----
-
-## 5.5. Profiling Tools
+## 5.6. Profiling Tools
 
 **Requirements:**
 
@@ -222,9 +214,7 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 * Two consecutive runs produce similar timing profiles (±10 percent).
 * At least 8 profiling scopes visible in output.
 
----
-
-## 5.6. Build Optimization Variants
+## 5.7. Build Optimization Variants
 
 **Requirements:**
 
