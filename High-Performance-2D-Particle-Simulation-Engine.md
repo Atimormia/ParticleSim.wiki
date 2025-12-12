@@ -70,7 +70,7 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 
     * NoPartition
     * UniformGrid
-    * Quadtree
+    * Quadtree (Algo Track)
 
 * **Allocator System**
 
@@ -122,9 +122,10 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 **Requirements:**
 
 * Uniform grid implementation (fixed cell size, array of buckets).
-* Quadtree implementation (dynamic tree, depth limit).
-* Query function returns nearby particle indices efficiently.
-* Must reduce neighbor query time at least **2x** at 100k+ particles.
+* Algo Track:
+** Quadtree implementation (dynamic tree, depth limit).
+** Query function returns nearby particle indices efficiently.
+** Must reduce neighbor query time at least **2x** at 100k+ particles.
 
 **Definition of Done:**
 
@@ -135,6 +136,21 @@ The system must be written in modern C++ (C++20 or C++23), compiled with Clang o
 
 * For known particle positions, neighbor queries return correct results.
 * Benchmark shows measurable improvement vs no partitioning.
+
+## 5.3 Visualization + Strategic Instrumentation (Strat Track)
+
+* Integrate SDL2 / SFML / ImGui for lightweight rendering.
+* Add overlays for:
+** Grid partitions
+** Thread pool usage
+** Allocator stats
+** Frame times and FPS
+* Add toggleable modes to show different metrics.
+** Benchmark + capture visual differences:
+** Allocator impact
+** Partitioning impact
+** Layout (AoS vs SoA) impact
+* Document observations in README for interview storytelling.
 
 ---
 
